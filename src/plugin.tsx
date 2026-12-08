@@ -4,6 +4,8 @@ import {
   COMPOSER_AREAS,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
+  STATUSBAR_AREAS,
+  TITLEBAR_AREAS,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -57,7 +59,7 @@ export default {
       cancelHandoff();
       model?.destroy();
       model = undefined;
-      if (!disposed) host.navigate("/skills");
+      if (!disposed) host.navigate("/");
     };
     const render = () =>
       model ? (
@@ -101,7 +103,12 @@ export default {
       order: 60,
       data: { path: "/hermes-toolsmith", label: "Toolsmith", codicon: "tools" },
     });
-    function HandoffButton() {
+    // The review dialog is hosted from a title-bar slot: those are permanent
+    // mount points in both shells (the redesign keeps them mounted, hidden,
+    // on every route), so the handoff no longer depends on the status bar,
+    // which the redesign collapses or leaves out. The slot renders nothing
+    // visible until a review is pending; the dialog itself portals to the app.
+    function HandoffHost() {
       const pending = useSyncExternalStore(subscribe, () => preview);
       useEffect(() => {
         handoffMounted = true;
@@ -110,14 +117,9 @@ export default {
           cancelHandoff();
         };
       }, []);
-      return (
-        <>
-          <Action onClick={open} aria-label="Open Hermes Toolsmith">
-            Toolsmith
-          </Action>
-          {pending && <Preview key={pending.invocation} text={pending.text} />}
-        </>
-      );
+      return pending ? (
+        <Preview key={pending.invocation} text={pending.text} />
+      ) : null;
     }
     function Preview({ text }: { text: string }) {
       const [reviewed, setReviewed] = useState(text),
@@ -211,13 +213,23 @@ export default {
         run: open,
       },
     });
-    // A single status-bar contribution hosts the dialog, independent of any
-    // workspace page and without reaching into the application's DOM.
+    ctx.register({
+      id: "handoff",
+      area: TITLEBAR_AREAS.right,
+      order: 130,
+      render: () => <HandoffHost />,
+    });
+    // Classic shell shortcut. The redesign reaches Toolsmith from its rail
+    // button and the command palette.
     ctx.register({
       id: "entry",
-      area: "statusBar.right",
+      area: STATUSBAR_AREAS.right,
       order: 130,
-      render: () => <HandoffButton />,
+      render: () => (
+        <Action onClick={open} aria-label="Open Hermes Toolsmith">
+          Toolsmith
+        </Action>
+      ),
     });
     ctx.register({
       id: "attach",
@@ -233,7 +245,7 @@ export default {
               kind: "info",
               message: !text
                 ? "Select output in Toolsmith first, then open this attachment action again."
-                : "Toolsmith review is unavailable while the status bar is hidden. Copy the output or show the status bar.",
+                : "Toolsmith review is unavailable in this window. Copy the output instead.",
             });
             return;
           }

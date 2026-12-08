@@ -52,13 +52,13 @@ Transformation types are `text`, `hex` byte representation, and `report`. Report
 
 The preview uses the insertion callback from that invocation. It sends no message, starts no agent turn, adds no analysis instruction, and includes no original input or hidden intermediates. Session, owner, connection and profile state changes cancel the pending preview; closing it releases the callback. Closing Toolsmith clears the selection.
 
-Inserted text becomes part of the chat draft and follows Hermes's normal storage and sending behavior. Local processing says nothing about data you deliberately copy or send later. If the SDK cannot guard a composer target, or the status-bar contribution is not mounted, use **Copy output** instead. No conversation is created or selected automatically.
+Inserted text becomes part of the chat draft and follows Hermes's normal storage and sending behavior. Local processing says nothing about data you deliberately copy or send later. If the SDK cannot guard a composer target, or the review host is not mounted, use **Copy output** instead. No conversation is created or selected automatically.
 
 ## Privacy and storage
 
 The plugin makes no runtime feature network requests. It contains no analytics, telemetry, remote assets, background clipboard reading or automatic updater. A remote gateway does not receive conversion input.
 
-The only persistent key is plugin-scoped `preferences`: selected tool ID, favorite IDs, and validated recipe definitions. No payload history or tool options containing free-form input are saved. Switching to another page retains the active input, recipe and results in memory. Clear removes them; Close also returns to Capabilities. Closing Toolsmith or disabling/reloading the plugin releases its active references and invalidates pending work. JavaScript cannot guarantee secure memory erasure, and Toolsmith does not control clipboard history or synchronization.
+The only persistent key is plugin-scoped `preferences`: selected tool ID, favorite IDs, and validated recipe definitions. No payload history or tool options containing free-form input are saved. Switching to another page retains the active input, recipe and results in memory. Clear removes them; Close also returns to the chat. Closing Toolsmith or disabling/reloading the plugin releases its active references and invalidates pending work. JavaScript cannot guarantee secure memory erasure, and Toolsmith does not control clipboard history or synchronization.
 
 Errors do not log payloads to the console or send them through notifications. Untrusted values are rendered as text. There is no `eval`, arbitrary script execution, unsafe HTML insertion, or private host-store access.
 

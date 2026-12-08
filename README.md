@@ -10,7 +10,7 @@
 
 Format JSON, decode a payload, compare text, or chain conversions together. Nineteen tool families in one native Hermes Desktop page. Your input stays local until you choose to copy or share it.
 
-<sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 1.0.1</sub>
+<sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 1.0.2</sub>
 
 <br /><br />
 
@@ -18,7 +18,7 @@ Format JSON, decode a payload, compare text, or chain conversions together. Nine
 
 </div>
 
-![Toolsmith formatting JSON inside Hermes Desktop](assets/toolsmith.png)
+![Toolsmith formatting JSON inside Hermes Desktop (redesigned interface)](assets/toolsmith.png)
 
 ## Powered by Hermes
 
@@ -57,7 +57,7 @@ JWT inspection decodes the token; it does not verify its signature. CSV imports 
 
 ## Install
 
-Use a current Hermes Desktop with combined-package support. The native demo was recorded on Windows with Desktop 0.21.3.
+Use Hermes Desktop 0.21.3 or newer with combined-package support. Toolsmith is checked in the redesigned interface (the default) and the classic one on Hermes 0.23.6. The native demo was recorded on Windows with Desktop 0.21.3.
 
 ### From GitHub
 
@@ -68,7 +68,7 @@ hermes plugins install Adolanium/hermes-toolsmith
 hermes plugins enable hermes-toolsmith
 ```
 
-Restart Desktop or run **Reload desktop plugins**, then enable **Hermes Toolsmith** in **Capabilities → Plugins**. Click **Toolsmith** in the sidebar. You can also use **Toolsmith: Open** in the command palette.
+Restart Desktop or run **Reload desktop plugins**, then enable **Hermes Toolsmith** in **Hermes Market → Plugins** (**Capabilities → Plugins** in the classic interface). Click **Toolsmith** in the sidebar. You can also use **Toolsmith: Open** in the command palette.
 
 ### Just the Desktop file
 
@@ -85,10 +85,10 @@ Choose one installation method. Hermes preserves manually installed plugin folde
 ## From a result to a draft
 
 1. Select the entire output, a highlighted part, a tree value, or a recipe result using its **Select … for chat** button.
-2. Switch to a chat and open **Add context → Toolsmith: insert reviewed output**.
+2. Switch to a chat, click **+** in the composer (**Add context** in the classic interface) and choose **Toolsmith: insert reviewed output**.
 3. Review or edit the preview, then click **Insert into draft**.
 
-The handoff needs Hermes's status bar to be visible. Use **Toggle status bar** in the command palette if it is hidden. **Copy output** is always available. Drafts and clipboard contents follow their destination's storage behavior.
+The review works in both the redesigned and the classic interface, with the status bar shown, collapsed or hidden. **Copy output** is always available. Drafts and clipboard contents follow their destination's storage behavior.
 
 ## Local by default
 

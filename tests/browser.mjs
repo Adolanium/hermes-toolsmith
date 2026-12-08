@@ -213,6 +213,15 @@ try {
     await page.evaluate(() => window.fixture.sends === 0),
     "no message send",
   );
+  // The redesigned shell collapses or leaves out the status bar; the review
+  // must still open from its title-bar host.
+  await page.evaluate(() => window.fixture.hideStatusBar());
+  check(
+    (await page
+      .getByRole("button", { name: "Open Hermes Toolsmith", exact: true })
+      .count()) === 0,
+    "status bar entry is gone",
+  );
   await page.getByLabel("Output text", { exact: true }).evaluate((el) => {
     const start = el.value.indexOf("Hello, Toolsmith!");
     el.focus();
