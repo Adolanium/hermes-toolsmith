@@ -113,7 +113,13 @@ export const host = {
 export const PALETTE_AREA = "palette",
   COMPOSER_AREAS = { attachments: "composer.attachments" };
 export const ROUTES_AREA = "routes",
-  SIDEBAR_NAV_AREA = "sidebar.nav";
+  SIDEBAR_NAV_AREA = "sidebar.nav",
+  STATUSBAR_AREAS = { left: "statusBar.left", right: "statusBar.right" },
+  TITLEBAR_AREAS = {
+    left: "titleBar.left",
+    center: "titleBar.center",
+    right: "titleBar.right",
+  };
 export function Button({ variant = "outline", size, ...props }: any) {
   return <button data-variant={variant} {...props} />;
 }
@@ -205,6 +211,11 @@ export const fixture = {
   atomListeners: () =>
     Object.values(host.state).reduce((n, a) => n + a.count(), 0),
   state: host.state,
+  statusBar: true,
+  hideStatusBar: () => {
+    fixture.statusBar = false;
+    update();
+  },
   fallback: () => {
     (host as any).openWorkspace = undefined;
   },
@@ -221,6 +232,11 @@ function Host() {
         <button onClick={() => setLight(!light)}>Toggle theme</button>
         <button onClick={fixture.open}>Palette: Toolsmith</button>
         <button onClick={fixture.attach}>Attach Toolsmith</button>
+        {[...contributions.values()]
+          .filter((c) => c.area === "titleBar.right")
+          .map((c) => (
+            <React.Fragment key={c.id}>{c.render?.()}</React.Fragment>
+          ))}
         {[...contributions.values()]
           .filter((c) => c.area === SIDEBAR_NAV_AREA)
           .map((c) => (
@@ -251,11 +267,12 @@ function Host() {
           ))}
       </div>
       <footer className="mock-status">
-        {[...contributions.values()]
-          .filter((c) => c.area === "statusBar.right")
-          .map((c) => (
-            <React.Fragment key={c.id}>{c.render?.()}</React.Fragment>
-          ))}
+        {fixture.statusBar &&
+          [...contributions.values()]
+            .filter((c) => c.area === "statusBar.right")
+            .map((c) => (
+              <React.Fragment key={c.id}>{c.render?.()}</React.Fragment>
+            ))}
       </footer>
     </div>
   );

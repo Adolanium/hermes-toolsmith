@@ -1,4 +1,4 @@
-/* Hermes Toolsmith 1.0.1. Bundled dependency: entities 6.0.1 (BSD-2-Clause).
+/* Hermes Toolsmith 1.0.2. Bundled dependency: entities 6.0.1 (BSD-2-Clause).
 Copyright (c) Felix Böhm
 All rights reserved.
 
@@ -20,6 +20,8 @@ import {
   COMPOSER_AREAS,
   ROUTES_AREA,
   SIDEBAR_NAV_AREA,
+  STATUSBAR_AREAS,
+  TITLEBAR_AREAS,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -2869,7 +2871,7 @@ function Workspace({
 }
 
 // src/plugin.tsx
-import { Fragment as Fragment3, jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
+import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
 var ID = "hermes-toolsmith";
 var plugin_default = {
   id: ID,
@@ -2899,7 +2901,7 @@ var plugin_default = {
       cancelHandoff();
       model?.destroy();
       model = void 0;
-      if (!disposed) host.navigate("/skills");
+      if (!disposed) host.navigate("/");
     };
     const render = () => model ? /* @__PURE__ */ jsx5(
       Workspace,
@@ -2943,7 +2945,7 @@ var plugin_default = {
       order: 60,
       data: { path: "/hermes-toolsmith", label: "Toolsmith", codicon: "tools" }
     });
-    function HandoffButton() {
+    function HandoffHost() {
       const pending = useSyncExternalStore2(subscribe, () => preview);
       useEffect2(() => {
         handoffMounted = true;
@@ -2952,10 +2954,7 @@ var plugin_default = {
           cancelHandoff();
         };
       }, []);
-      return /* @__PURE__ */ jsxs5(Fragment3, { children: [
-        /* @__PURE__ */ jsx5(Action, { onClick: open, "aria-label": "Open Hermes Toolsmith", children: "Toolsmith" }),
-        pending && /* @__PURE__ */ jsx5(Preview, { text: pending.text }, pending.invocation)
-      ] });
+      return pending ? /* @__PURE__ */ jsx5(Preview, { text: pending.text }, pending.invocation) : null;
     }
     function Preview({ text }) {
       const [reviewed, setReviewed] = useState4(text), [error, setError] = useState4("");
@@ -3044,10 +3043,16 @@ var plugin_default = {
       }
     });
     ctx.register({
-      id: "entry",
-      area: "statusBar.right",
+      id: "handoff",
+      area: TITLEBAR_AREAS.right,
       order: 130,
-      render: () => /* @__PURE__ */ jsx5(HandoffButton, {})
+      render: () => /* @__PURE__ */ jsx5(HandoffHost, {})
+    });
+    ctx.register({
+      id: "entry",
+      area: STATUSBAR_AREAS.right,
+      order: 130,
+      render: () => /* @__PURE__ */ jsx5(Action, { onClick: open, "aria-label": "Open Hermes Toolsmith", children: "Toolsmith" })
     });
     ctx.register({
       id: "attach",
@@ -3061,7 +3066,7 @@ var plugin_default = {
           if (!text || !handoffMounted) {
             host.notify({
               kind: "info",
-              message: !text ? "Select output in Toolsmith first, then open this attachment action again." : "Toolsmith review is unavailable while the status bar is hidden. Copy the output or show the status bar."
+              message: !text ? "Select output in Toolsmith first, then open this attachment action again." : "Toolsmith review is unavailable in this window. Copy the output instead."
             });
             return;
           }

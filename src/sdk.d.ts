@@ -1,4 +1,4 @@
-/** Public subset verified against Hermes 3c3ab69 and upstream 3abeca16. */
+/** Public subset verified against Hermes 3c3ab69, upstream 3abeca16 and 2911cdc4. */
 declare module "@hermes/plugin-sdk" {
   import type {
     ComponentType,
@@ -52,6 +52,8 @@ declare module "@hermes/plugin-sdk" {
     notify(options: { kind: "info" | "error"; message: string }): void;
   };
   export const PALETTE_AREA: string;
+  export const STATUSBAR_AREAS: { left: string; right: string };
+  export const TITLEBAR_AREAS: { left: string; center: string; right: string };
   export const ROUTES_AREA: string;
   export const SIDEBAR_NAV_AREA: string;
   export const Select: ComponentType<{
