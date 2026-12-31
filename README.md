@@ -57,7 +57,7 @@ JWT inspection decodes the token; it does not verify its signature. CSV imports 
 
 ## Install
 
-Use Hermes Desktop 0.21.3 or newer with combined-package support. Toolsmith is checked in the redesigned interface (the default) and the classic one on Hermes 0.23.6. The native demo was recorded on Windows with Desktop 0.21.3.
+Use Hermes 1.1.0 or newer. Toolsmith is checked in the redesigned interface (the default) and the classic one on Hermes 0.23.6. The native demo was recorded on Windows with Desktop 0.21.3.
 
 ### From GitHub
 
